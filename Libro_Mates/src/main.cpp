@@ -64,12 +64,12 @@ unsigned long segundosHistoria = 0;
 void procesarYEnviarReporteConsolidado() {
   HTTPClient http;
   
-  // URL de tu aplicación web de Google Apps Script
+  // URL de aplicación web de Google Apps Script
   String urlCompleta = "https://script.google.com/macros/s/AKfycbyoJ9GKsRXwiQsMS3unBMM1zNGMUoXQkBoBZMu46W_OTK5IzKsZvrh7_vh9YpihIEym/exec";
   
   unsigned long tiempoTotalGeneral = segundosMates + segundosCiencias + segundosHistoria;
   
-  // Evitamos divisiones para cero si el total general es cero
+  // Evitar divisiones para cero si el total general es cero
   float porcMates = (tiempoTotalGeneral > 0) ? ((float)segundosMates / tiempoTotalGeneral) * 100.0 : 0.0;
   float porcCiencias = (tiempoTotalGeneral > 0) ? ((float)segundosCiencias / tiempoTotalGeneral) * 100.0 : 0.0;
   float porcHistoria = (tiempoTotalGeneral > 0) ? ((float)segundosHistoria / tiempoTotalGeneral) * 100.0 : 0.0;
@@ -100,7 +100,7 @@ void procesarYEnviarReporteConsolidado() {
   if (httpCode == HTTP_CODE_OK) {
     String respuesta = http.getString();
     Serial.print("[HTTPS CENTRAL] Google Cloud responde: "); Serial.println(respuesta);
-    Serial.println(" -> ¡ÉXITO TOTAL! Reporte consolidado enviado.");
+    Serial.println("Reporte consolidado enviado.");
     
     // REINICIO COMPLETO DE LOS CONTADORES TRAS ENVÍO EXITOSO
     segundosMates = 0;
@@ -158,7 +158,7 @@ void setup() {
 }
 
 void loop() {
-  // INTERRUPCIÓN MAGNÉTICA LOCAL (REED SWITCH - IMÁN EN MATES)
+  // INTERRUPCIÓN MAGNÉTICA LOCAL (REED SWITCH)
   if (digitalRead(PIN_REED_STOP) == LOW) {
     if (!stopPresionado) {
       stopPresionado = true;
@@ -217,7 +217,7 @@ void loop() {
 
   // --- EVALUACIÓN DUAL DE INTERCOMUNICADORES EN PARALELO ---
   
-  // 1. Evaluación para CIENCIAS (Touch 33 OR Botón 18)
+  // 1. Evaluación para CIENCIAS (Touch 33 y Botón 18)
   bool activarCiencias = (touchRead(PIN_TOUCH_TO_CIENCIAS) < UMBRAL_TOUCH) || (digitalRead(PIN_BTN_TO_CIENCIAS) == LOW);
   if (activarCiencias) {
     if (!cienciasEncendidoRemoto) {
@@ -239,7 +239,7 @@ void loop() {
     }
   }
 
-  // 2. Evaluación para HISTORIA (Touch 14 OR Botón 23)
+  // 2. Evaluación para HISTORIA (Touch 14 y Botón 23)
   bool activarHistoria = (touchRead(PIN_TOUCH_TO_HISTORIA) < UMBRAL_TOUCH) || (digitalRead(PIN_BTN_TO_HISTORIA) == LOW);
   if (activarHistoria) {
     if (!historiaEncendidoRemoto) {
